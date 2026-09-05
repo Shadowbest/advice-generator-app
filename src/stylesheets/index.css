@@ -1,0 +1,91 @@
+/* VARIABLES */
+:root {
+  /* Colors */
+  --primary-clr: 150 100 66;
+  --text-clr: 193 38 86;
+  --neutral-600: 217 19 38;
+  --neutral-900: 217 19 24;
+  --neutral-950: 218 23 16;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 5rem;
+
+  /* text sizing */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3rem;
+}
+
+@layer defaults, components, utilities;
+
+@layer defaults {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html {
+    box-sizing: border-box;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-block-size: 100dvh;
+    margin: 0;
+    color: hsl(var(--text-clr));
+    background-color: hsl(var(--neutral-950));
+    font-family: "Manrope", sans-serif, system-ui;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  button {
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+  }
+}
