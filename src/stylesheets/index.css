@@ -160,10 +160,16 @@
         box-shadow: 0 0 32px 6px hsl(var(--primary-clr) / 0.5);
         opacity: 0;
         transition: opacity 450ms ease-out;
+        pointer-events: none;
       }
 
       &:hover::after {
         opacity: 1;
+      }
+
+      &:disabled {
+        background-color: hsl(var(--neutral-600));
+        cursor: not-allowed;
       }
     }
   }

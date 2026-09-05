@@ -1,6 +1,6 @@
-export default function Button({ children }) {
+export default function Button({ children, disabled, onClick }) {
   return (
-    <button type="button" className="btn">
+    <button onClick={onClick} type="button" className="btn" disabled={disabled}>
       {children}
     </button>
   );

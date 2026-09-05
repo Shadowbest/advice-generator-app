@@ -1,16 +1,58 @@
+import { useState, useEffect } from "react";
 import Button from "./Button.jsx";
 import mobileSeparator from "../assets/images/pattern-divider-mobile.svg";
 import desktopSeparator from "../assets/images/pattern-divider-desktop.svg";
 import diceIcon from "../assets/images/icon-dice.svg";
 
+const baseUrl = "https://api.adviceslip.com/advice";
+
 export default function AdviceGenerator() {
+  const [adviceSlip, setAdviceSlip] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const fetchAdvice = async () => {
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(baseUrl, {
+        cache: "no-store", // Force firefox to pull a fresh response
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not fetch advice");
+      }
+
+      const data = await response.json();
+      setAdviceSlip(data);
+      setError("");
+    } catch (error) {
+      console.log(error);
+      setError("Couldn't generate advice");
+    }
+    finally {
+      setIsLoading(false);
+    }
+  };
+
+  // fetch advice at first render
+  useState(() => {
+    fetchAdvice();
+  }, []);
+
+  const hasError = isLoading && (error.length > 0);
+
   return (
     <article className="advice-card">
-      <h2 className="advice-id">Advice {"#"}117</h2>
-
-      <p className="advice-quote">
-        <q>It is easy to sit up and take notice, what's difficult is getting up and taking action.</q>
-      </p>
+      {!hasError && <h2 className="advice-id">Advice {"#"}{adviceSlip?.slip?.id}</h2>}
+      
+      {isLoading ? (
+        <p>Generating Advice...</p>
+      ):(
+        <p className="advice-quote">
+          <q>{error.length > 0 ? error : adviceSlip?.slip?.advice}</q>
+        </p>
+      )}
 
       <div role="separator" className="separator">
         <picture>
@@ -19,7 +61,7 @@ export default function AdviceGenerator() {
         </picture>
       </div>
 
-      <Button>
+      <Button disabled={isLoading} onClick={fetchAdvice}>
         <span className="sr-only">Generate Advice</span>
         <img alt="dice icon" src={diceIcon} aria-hidden="true" />
       </Button>
