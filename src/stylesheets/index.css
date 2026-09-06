@@ -174,3 +174,10 @@
     }
   }
 }
+
+/* REDUCE MOTIONS */
+@media (prefers-reduced-motion: reduce) {
+  .btn::after {
+    transition: none;
+  }
+}
