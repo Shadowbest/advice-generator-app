@@ -26,8 +26,8 @@ export default function AdviceGenerator() {
       const data = await response.json();
       setAdviceSlip(data);
       setError("");
-    } catch (error) {
-      console.log(error);
+    } catch (er) {
+      console.log(er);
       setError("Couldn't generate advice");
     }
     finally {
@@ -36,7 +36,7 @@ export default function AdviceGenerator() {
   };
 
   // fetch advice at first render
-  useState(() => {
+  useEffect(() => {
     fetchAdvice();
   }, []);
 
