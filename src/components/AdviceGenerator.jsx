@@ -43,7 +43,7 @@ export default function AdviceGenerator() {
   const hasError = isLoading && (error.length > 0);
 
   return (
-    <article className="advice-card">
+    <article className="advice-card" aria-live="polite" aria-busy={isLoading}>
       {!hasError && <h2 className="advice-id">Advice {"#"}{adviceSlip?.slip?.id}</h2>}
       
       {isLoading ? (
