@@ -8,7 +8,7 @@ const baseUrl = "https://api.adviceslip.com/advice";
 
 export default function AdviceGenerator() {
   const [adviceSlip, setAdviceSlip] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
   const fetchAdvice = async () => {
@@ -29,6 +29,7 @@ export default function AdviceGenerator() {
     } catch (er) {
       console.log(er);
       setError("Couldn't generate advice");
+      setAdviceSlip(null);
     }
     finally {
       setIsLoading(false);
@@ -40,17 +41,19 @@ export default function AdviceGenerator() {
     fetchAdvice();
   }, []);
 
-  const hasError = isLoading && (error.length > 0);
+  const hasError = error.length > 0;
 
   return (
     <article className="advice-card" aria-live="polite" aria-busy={isLoading}>
-      {!hasError && <h2 className="advice-id">Advice {"#"}{adviceSlip?.slip?.id}</h2>}
+      {!hasError && adviceSlip && <h2 className="advice-id">Advice {"#"}{adviceSlip?.slip?.id}</h2>}
       
       {isLoading ? (
         <p>Generating Advice...</p>
-      ):(
+      ) : hasError ? (
+        <p className="advice-quote">{error}</p> 
+      ) : (
         <p className="advice-quote">
-          <q>{error.length > 0 ? error : adviceSlip?.slip?.advice}</q>
+          <q>{adviceSlip?.slip?.advice}</q>
         </p>
       )}
 
