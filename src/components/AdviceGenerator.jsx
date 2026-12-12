@@ -48,7 +48,7 @@ export default function AdviceGenerator() {
       {!hasError && adviceSlip && <h2 className="advice-id">Advice {"#"}{adviceSlip?.slip?.id}</h2>}
       
       {isLoading ? (
-        <p>Generating Advice...</p>
+        <p className="advice-quote">Generating Advice...</p>
       ) : hasError ? (
         <p className="advice-quote">{error}</p> 
       ) : (
